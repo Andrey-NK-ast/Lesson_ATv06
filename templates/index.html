@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ Excel-файлов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Анализ данных</h1>
+            <p class="subtitle">Загрузите Excel, CSV или PDF файл для просмотра и анализа данных</p>
+        </header>
+
+        <!-- Форма загрузки -->
+        <section class="upload-section">
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" name="file" accept=".xlsx,.xls,.csv,.pdf" required>
+                    <label for="fileInput" class="file-label">
+                        <span class="file-icon">📁</span>
+                        <span class="file-text">Выберите файл (Excel, CSV или PDF)</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Загрузить и проанализировать</button>
+            </form>
+            <div id="uploadStatus" class="status-message"></div>
+        </section>
+
+        <!-- Загрузка -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Обработка файла...</p>
+        </div>
+
+        <!-- Основной контент (скрыт до загрузки) -->
+        <div id="content" class="hidden">
+            <!-- Аналитика -->
+            <section class="analytics-section">
+                <h2>Базовая аналитика</h2>
+                <div id="analytics" class="analytics-grid"></div>
+            </section>
+
+            <!-- Таблица -->
+            <section class="table-section">
+                <h2>Данные</h2>
+                <div class="table-wrapper" id="tableWrapper">
+                    <table id="dataTable" class="data-table">
+                        <thead id="tableHead"></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <div class="table-scroll-hint">
+                    💡 Используйте горизонтальный скролл для просмотра всех столбцов
+                </div>
+                <div class="table-controls">
+                    <button id="loadMoreBtn" class="btn-secondary hidden">Показать ещё 100 строк</button>
+                    <span id="rowCounter" class="row-counter"></span>
+                </div>
+            </section>
+
+            <!-- Диаграммы -->
+            <section class="charts-section">
+                <h2>Визуализация данных</h2>
+                <div class="chart-builder">
+                    <h3>Создать свою диаграмму</h3>
+                    <div class="chart-builder-controls">
+                        <div class="control-group">
+                            <label for="chartTypeSelect">Тип диаграммы:</label>
+                            <select id="chartTypeSelect" class="chart-select">
+                                <option value="bar">Столбчатая (Bar)</option>
+                                <option value="line">Линейная (Line)</option>
+                                <option value="pie">Круговая (Pie)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="xAxisSelect">Ось X (категории):</label>
+                            <select id="xAxisSelect" class="chart-select">
+                                <option value="">Выберите столбец</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="yAxisSelect">Ось Y (значения):</label>
+                            <select id="yAxisSelect" class="chart-select">
+                                <option value="">Выберите столбец</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <button id="createChartBtn" class="btn-primary">Создать диаграмму</button>
+                            <button id="clearChartsBtn" class="btn-secondary">Очистить все</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="chartsContainer" class="charts-container"></div>
+            </section>
+
+            <!-- Анализ от нейросети -->
+            <section class="ai-section">
+                <h2>Анализ от нейросети</h2>
+                <div id="aiAnalysisContainer">
+                    <div class="ai-placeholder" id="aiPlaceholder">
+                        <p>Здесь появится вывод от нейросети</p>
+                        <button id="analyzeWithAIBtn" class="btn-primary hidden" style="margin-top: 20px;">Проанализировать данные</button>
+                    </div>
+                    <div id="aiAnalysisResult" class="ai-analysis-result hidden">
+                        <div class="ai-analysis-header">
+                            <h3>Результат анализа</h3>
+                            <button id="analyzeAgainBtn" class="btn-secondary">Анализировать снова</button>
+                        </div>
+                        <div id="aiAnalysisText" class="ai-analysis-text"></div>
+                    </div>
+                    <div id="aiLoading" class="ai-loading hidden">
+                        <div class="spinner"></div>
+                        <p>Анализ данных нейросетью...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
